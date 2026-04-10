@@ -1,0 +1,59 @@
+stages:
+
+  ingest:
+    cmd: python pipeline/stages/ingest.py
+    deps:
+      - pipeline/stages/ingest.py
+    params:
+      - pipeline.ingest
+    outs:
+      - data/raw/cdc_fluview.parquet
+      - data/raw/weather.parquet
+    always_changed: false
+
+  validate:
+    cmd: python pipeline/stages/validate.py
+    deps:
+      - pipeline/stages/validate.py
+      - data/raw/cdc_fluview.parquet
+      - data/raw/weather.parquet
+    outs:
+      - data/validated/fluview_clean.parquet
+    metrics:
+      - data/validated/validation_report.json:
+          cache: false
+
+  featurize:
+    cmd: python pipeline/stages/featurize.py
+    deps:
+      - pipeline/stages/featurize.py
+      - data/validated/fluview_clean.parquet
+    params:
+      - pipeline.featurize
+    outs:
+      - data/processed/features.parquet
+
+  split:
+    cmd: python pipeline/stages/split.py
+    deps:
+      - pipeline/stages/split.py
+      - data/processed/features.parquet
+    params:
+      - pipeline.split
+    outs:
+      - data/processed/train.parquet
+      - data/processed/val.parquet
+      - data/processed/test.parquet
+      - data/processed/reference.parquet
+
+  train:
+    cmd: python -m src.models.train_xgboost
+    deps:
+      - src/models/train_xgboost.py
+      - data/processed/train.parquet
+      - data/processed/val.parquet
+    params:
+      - training
+    metrics:
+      - data/metrics/train_metrics.json:
+          cache: false

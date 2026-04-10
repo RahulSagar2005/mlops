@@ -1,0 +1,85 @@
+# ========================
+# Python
+# ========================
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+*.egg-info/
+dist/
+build/
+
+# Virtual Environment
+venv/
+.env
+.env.*
+
+# ========================
+# ML / Data
+# ========================
+data/
+artifacts/
+models/
+*.pkl
+*.joblib
+
+# DVC
+.dvc/cache/
+.dvc/tmp/
+.dvc/config.local
+
+# ========================
+# Logs
+# ========================
+logs/
+*.log
+
+# ========================
+# Jupyter
+# ========================
+.ipynb_checkpoints/
+
+# ========================
+# VS Code
+# ========================
+.vscode/
+
+# ========================
+# Docker
+# ========================
+*.tar
+*.gz
+
+# ========================
+# System Files
+# ========================
+.DS_Store
+Thumbs.db
+
+# ========================
+# Secrets (VERY IMPORTANT)
+# ========================
+*.pem
+*.key
+*.crt
+secrets.json
+
+# ========================
+# Terraform
+# ========================
+.terraform/
+*.tfstate
+*.tfstate.*
+crash.log
+
+# ========================
+# Airflow
+# ========================
+airflow/logs/
+airflow/airflow.db
+
+# ========================
+# MLflow
+# ========================
+mlruns/
